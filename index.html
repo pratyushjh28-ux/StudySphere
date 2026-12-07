@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySphere — Academic Collaboration &amp; Focus OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .hidden-view { display: none !important; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+  <!-- ========================================================================
+       1. LANDING HOMEPAGE VIEW
+       ======================================================================== -->
+  <div id="view-home" class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[#0F172A] flex items-center justify-center text-white font-extrabold text-sm">
+            SS
+          </div>
+          <div>
+            <span class="font-bold text-lg tracking-tight text-[#0F172A]">StudySphere</span>
+            <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+              Academic OS
+            </span>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#475569]">
+          <a href="#modules" class="hover:text-[#0F172A] transition">Platform Modules</a>
+          <a href="#proctoring" class="hover:text-[#0F172A] transition">AI Proctoring</a>
+          <a href="#workflow" class="hover:text-[#0F172A] transition">Workflow</a>
+          <a href="#metrics" class="hover:text-[#0F172A] transition">Impact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button type="button" onclick="openAuth('signin')" class="px-4 py-2 text-sm font-semibold text-[#334155] hover:text-[#0F172A] transition">
+            Sign In
+          </button>
+          <button type="button" onclick="enterDemoMode()" class="px-4 py-2 text-sm font-semibold text-[#1D4ED8] bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] rounded-lg transition">
+            Live Demo
+          </button>
+          <button type="button" onclick="openAuth('signup')" class="px-4 py-2 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg shadow-sm transition">
+            Get Started &rarr;
+          </button>
+        </div>
+
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-bold border border-[#CBD5E1] text-[#334155]">
+          Menu
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#E2E8F0] px-4 py-4 space-y-3">
+        <a href="#modules" onclick="toggleMobileMenu()" class="block text-sm font-medium text-[#334155]">Platform Modules</a>
+        <a href="#proctoring" onclick="toggleMobileMenu()" class="block text-sm font-medium text-[#334155]">AI Proctoring</a>
+        <a href="#workflow" onclick="toggleMobileMenu()" class="block text-sm font-medium text-[#334155]">Workflow</a>
+        <div class="pt-2 flex flex-col gap-2">
+          <button type="button" onclick="openAuth('signin')" class="w-full py-2 text-sm font-semibold border border-[#CBD5E1] rounded-lg">Sign In</button>
+          <button type="button" onclick="enterDemoMode()" class="w-full py-2 text-sm font-semibold bg-[#EFF6FF] text-[#1D4ED8] rounded-lg">One-Click Demo</button>
+          <button type="button" onclick="openAuth('signup')" class="w-full py-2 text-sm font-semibold bg-[#1D4ED8] text-white rounded-lg">Create Student Account</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative overflow-hidden border-b border-[#E2E8F0] bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#CBD5E1] text-xs font-semibold text-[#1E293B]">
+            <span class="w-2 h-2 rounded-full bg-[#059669]"></span>
+            Built for University Engineering &amp; Exam Cohorts
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#0F172A] leading-[1.1]">
+            Deep Focus, Peer Matching &amp; <span class="text-[#1D4ED8]">AI Accountability</span> in One Workspace.
+          </h1>
+
+          <p class="text-lg text-[#475569] max-w-2xl leading-relaxed">
+            Eliminate passive studying and tab-switching distractions. StudySphere unifies webcam AI proctoring with real-time distraction alarms, synchronized Pomodoro rooms, AI concept tutoring, and verified peer study matching.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button type="button" onclick="openAuth('signup')" class="px-6 py-3.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-sm transition">
+              Create Free Student Account &rarr;
+            </button>
+            <button type="button" onclick="enterDemoMode()" class="px-6 py-3.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-sm shadow-sm transition">
+              &#9654; Launch Live Demo Workspace
+            </button>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-medium text-[#64748B]">
+            <span>&#10003; Real-Time Webcam Focus Guard</span>
+            <span>&#10003; AI-Powered Concept Tutor</span>
+            <span>&#10003; Zero Build Step Required</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[#0F172A] text-white p-6 shadow-xl border border-[#1E293B]">
+            <div class="flex items-center justify-between pb-4 border-b border-[#1E293B]">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">Live Session Telemetry</span>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-[#1E293B] text-[#60A5FA]">PROCTOR: ARMED</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 my-5">
+              <div class="p-4 rounded-xl bg-[#1E293B]/80 border border-[#334155]">
+                <div class="text-xs text-[#94A3B8]">Focus Integrity</div>
+                <div class="text-2xl font-bold text-white mt-1">98.4%</div>
+                <div class="text-[11px] text-[#34D399] mt-1">0 Tab Switches</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#1E293B]/80 border border-[#334155]">
+                <div class="text-xs text-[#94A3B8]">Active Sprint</div>
+                <div class="text-2xl font-bold text-white mt-1 font-mono">24:18</div>
+                <div class="text-[11px] text-[#60A5FA] mt-1">Data Structures</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">Matched Study Cohort</div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-[#1E293B]/50 border border-[#334155]/70">
+                <div>
+                  <div class="text-sm font-semibold text-white">Aarav Sharma</div>
+                  <div class="text-xs text-[#94A3B8]">Trees &amp; Graphs &bull; Sem 3</div>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#1D4ED8]/30 text-[#93C5FD] border border-[#2563EB]/40">96% Match</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-[#1E293B]/50 border border-[#334155]/70">
+                <div>
+                  <div class="text-sm font-semibold text-white">Ananya Verma</div>
+                  <div class="text-xs text-[#94A3B8]">Engineering Maths &bull; Laplace</div>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#1D4ED8]/30 text-[#93C5FD] border border-[#2563EB]/40">92% Match</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics" class="bg-[#0F172A] text-white py-10 border-b border-[#1E293B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-extrabold text-white">8</div>
+          <div class="text-xs uppercase tracking-wider text-[#94A3B8] mt-1">Integrated Study Modules</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-[#60A5FA]">&lt; 2.0s</div>
+          <div class="text-xs uppercase tracking-wider text-[#94A3B8] mt-1">Distraction Detection Latency</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-[#34D399]">94%</div>
+          <div class="text-xs uppercase tracking-wider text-[#94A3B8] mt-1">Pomodoro Sprint Completion</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-white">24/7</div>
+          <div class="text-xs uppercase tracking-wider text-[#94A3B8] mt-1">AI Academic Support</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Complete Ecosystem</span>
+        <h2 class="text-3xl font-extrabold text-[#0F172A] mt-2">Eight Purpose-Built Modules for Serious Students</h2>
+        <p class="text-[#475569] mt-3">Every tool inside StudySphere is engineered to keep you accountable, connected with serious peers, and prepared for exams and hackathons.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">AI</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Webcam AI Proctoring</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Monitors desk presence, lens obstruction, and tab switches with an instant Web Audio distraction alarm.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">25M</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Pomodoro Study Rooms</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Synchronized 25m/5m/15m focus sprints with ambient focus mode and live peer accountability chat.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">TUTOR</div>
+          <h3 class="font-bold text-[#0F172A] text-base">AI Concept Tutoring</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Step-by-step concept breakdowns, formula sheets, and rapid exam practice drills on demand.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">MATCH</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Smart Study Matching</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Algorithmic peer discovery ranked by subject overlap, semester branch, and evening study hours.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">FEED</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Academic Resource Feed</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Share verified handwritten PDF notes, form hackathon squads, and resolve subject doubts.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">CLUBS</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Subject Communities</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Dedicated clubs for DSA, Engineering Mathematics, GATE prep, and campus builders.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">XP</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Study XP &amp; Leaderboards</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Earn Study Points for every completed focus sprint and climb your campus leaderboard.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-[#E2E8F0] hover:border-[#93C5FD] shadow-sm transition">
+          <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mb-4 font-bold text-xs">JOBS</div>
+          <h3 class="font-bold text-[#0F172A] text-base">Opportunities Board</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Curated national hackathons, summer internships, and fellowships with deadline tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proctoring" class="bg-white border-y border-[#E2E8F0] py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B45309] bg-[#FEF3C7] px-3 py-1 rounded-full">
+            Signature Accountability Engine
+          </span>
+          <h2 class="text-3xl font-extrabold text-[#0F172A]">Real-Time Webcam AI Proctoring with Audible Distraction Alarm</h2>
+          <p class="text-[#475569] leading-relaxed">
+            Self-study breaks down the moment you open social media or walk away from your desk. StudySphere processes local webcam frames directly in your browser—ensuring zero video uploads—and sounds an immediate alarm if you leave your seat, cover the camera, or switch tabs.
+          </p>
+          <ul class="space-y-3 text-sm text-[#334155]">
+            <li>&#10003; 100% client-side frame analysis for complete student privacy</li>
+            <li>&#10003; Automatic tab-switch and window-blur detection</li>
+            <li>&#10003; Live Focus Integrity Score synced to your Study Points profile</li>
+          </ul>
+          <div class="pt-2">
+            <button type="button" onclick="enterDemoMode()" class="px-5 py-3 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-semibold transition">
+              Test Webcam Proctor in Live Demo &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-[#0F172A]">Proctoring Guard Rules</span>
+            <span class="text-xs font-semibold text-[#059669] bg-[#ECFDF5] px-2.5 py-1 rounded border border-[#A7F3D0]">Privacy-First Local Vision</span>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 bg-white rounded-xl border border-[#E2E8F0] flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold text-[#0F172A]">Tab Switch / Window Minimized</div>
+                <div class="text-xs text-[#64748B] mt-0.5">Immediate 3-Tone Alarm + Focus Log</div>
+              </div>
+              <span class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-1 rounded">Active</span>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-[#E2E8F0] flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold text-[#0F172A]">Desk Absence (&gt;10s No Motion)</div>
+                <div class="text-xs text-[#64748B] mt-0.5">Presence Alert + Integrity Deduction</div>
+              </div>
+              <span class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-1 rounded">Active</span>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-[#E2E8F0] flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold text-[#0F172A]">Camera Lens Covered / Dark Frame</div>
+                <div class="text-xs text-[#64748B] mt-0.5">Obstruction Warning Chime</div>
+              </div>
+              <span class="text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-1 rounded">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">How It Works</span>
+        <h2 class="text-3xl font-extrabold text-[#0F172A] mt-2">From Sign-Up to Exam Mastery in Three Steps</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-7 rounded-2xl border border-[#E2E8F0] shadow-sm">
+          <div class="text-xs font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] inline-block px-2.5 py-1 rounded mb-4">STEP 01</div>
+          <h3 class="text-lg font-bold text-[#0F172A]">Register Your Academic Profile</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Sign up with your college, branch, semester, and core subjects to calibrate your peer matches and AI tutor.</p>
+        </div>
+        <div class="bg-white p-7 rounded-2xl border border-[#E2E8F0] shadow-sm">
+          <div class="text-xs font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] inline-block px-2.5 py-1 rounded mb-4">STEP 02</div>
+          <h3 class="text-lg font-bold text-[#0F172A]">Arm AI Proctor &amp; Start a Sprint</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Launch a 25-minute Pomodoro room with webcam focus monitoring and connect with peers studying the same syllabus.</p>
+        </div>
+        <div class="bg-white p-7 rounded-2xl border border-[#E2E8F0] shadow-sm">
+          <div class="text-xs font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] inline-block px-2.5 py-1 rounded mb-4">STEP 03</div>
+          <h3 class="text-lg font-bold text-[#0F172A]">Earn Study XP &amp; Ship Projects</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed">Accumulate focus streaks, climb campus leaderboards, share notes, and join hackathon teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#0F172A] text-[#94A3B8] py-12 border-t border-[#1E293B] mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-white">
+          <span class="font-bold">StudySphere</span>
+          <span class="text-xs text-[#64748B]">&bull; Academic Collaboration &amp; Focus OS</span>
+        </div>
+        <div class="flex items-center gap-6 text-xs">
+          <button type="button" onclick="openAuth('signup')" class="hover:text-white transition">Sign Up</button>
+          <button type="button" onclick="openAuth('signin')" class="hover:text-white transition">Sign In</button>
+          <button type="button" onclick="enterDemoMode()" class="hover:text-white transition">Demo Workspace</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       2. SIGN UP & SIGN IN AUTHENTICATION VIEW
+       ======================================================================== -->
+  <div id="view-auth" class="hidden-view min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full mx-auto">
+      <button type="button" onclick="switchView('home')" class="text-xs font-semibold text-[#475569] hover:text-[#0F172A] mb-6 inline-flex items-center gap-1.5">
+        &larr; Back to StudySphere Homepage
+      </button>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-[#E2E8F0] p-8">
+        <div class="flex items-center gap-2.5 mb-6">
+          <div class="w-9 h-9 rounded-lg bg-[#0F172A] flex items-center justify-center text-white font-extrabold text-sm">
+            SS
+          </div>
+          <div>
+            <h1 id="auth-heading" class="text-xl font-bold text-[#0F172A]">Create Student Account</h1>
+            <p id="auth-sub" class="text-xs text-[#64748B]">Join your campus focus &amp; study network</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 p-1 rounded-lg bg-[#F1F5F9] mb-6">
+          <button type="button" id="tab-signup" onclick="setAuthMode('signup')" class="py-2 text-xs font-bold rounded-md transition bg-white text-[#0F172A] shadow-sm">
+            Sign Up
+          </button>
+          <button type="button" id="tab-signin" onclick="setAuthMode('signin')" class="py-2 text-xs font-bold rounded-md transition text-[#64748B]">
+            Sign In
+          </button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="signup-fields" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#334155] mb-1">Full Name</label>
+              <input type="text" id="auth-name" placeholder="e.g., Pratyush Jha" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#334155] mb-1">College / University</label>
+                <input type="text" id="auth-college" placeholder="e.g., AKTU / Delhi" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#334155] mb-1">Branch &amp; Semester</label>
+                <input type="text" id="auth-branch" value="B.Tech CSE &bull; Sem 3" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#334155] mb-1">Focus Subjects (comma-separated)</label>
+              <input type="text" id="auth-subjects" value="Data Structures, Engineering Maths, C Programming" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#334155] mb-1">Academic or Personal Email</label>
+            <input type="email" id="auth-email" required placeholder="student@university.edu" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#334155] mb-1">Password</label>
+            <input type="password" id="auth-password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3 py-2 text-sm border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-sm transition">
+            Create Account &amp; Enter Workspace
+          </button>
+        </form>
+
+        <div class="mt-5 pt-5 border-t border-[#E2E8F0]">
+          <button type="button" onclick="enterDemoMode()" class="w-full py-2.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-xs transition">
+            &#9889; One-Click Demo Mode (Instant Access)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. MAIN WORKSPACE (ALL 8 MODULES)
+       ======================================================================== -->
+  <div id="view-app" class="hidden-view min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col lg:flex-row">
+    <aside class="w-full lg:w-64 bg-[#0F172A] text-white flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-[#1E293B]">
+      <div>
+        <div class="p-5 border-b border-[#1E293B] flex items-center justify-between">
+          <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 text-left">
+            <div class="w-8 h-8 rounded-lg bg-[#1D4ED8] flex items-center justify-center font-extrabold text-xs">
+              SS
+            </div>
+            <div>
+              <div class="font-bold text-base leading-none">StudySphere</div>
+              <div class="text-[11px] text-[#94A3B8] mt-1">Academic OS</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="p-4 mx-3 mt-4 rounded-xl bg-[#1E293B]/80 border border-[#334155]">
+          <div id="sidebar-name" class="text-sm font-bold text-white truncate">Pratyush Jha</div>
+          <div id="sidebar-college" class="text-xs text-[#94A3B8] truncate">AKTU &bull; Engineering Cohort</div>
+          <div class="flex items-center gap-3 mt-3 pt-2.5 border-t border-[#334155] text-xs">
+            <span class="text-[#FBBF24] font-semibold">&#9733; <span id="sidebar-xp">680</span> XP</span>
+            <span class="text-[#34D399] font-semibold">&#128293; <span id="sidebar-streak">9</span>d Streak</span>
+          </div>
+        </div>
+
+        <nav id="sidebar-nav" class="p-3 space-y-1 mt-2"></nav>
+      </div>
+
+      <div class="p-4 border-t border-[#1E293B]">
+        <button type="button" onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition">
+          Sign Out / Home
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E2E8F0]">
+        <div>
+          <h1 id="workspace-title" class="text-2xl font-extrabold text-[#0F172A]">AI Webcam Proctor</h1>
+          <p id="workspace-subtitle" class="text-xs text-[#64748B] mt-0.5"></p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="proctor-pill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]">
+            <span id="proctor-pill-text">PROCTOR FOCUSED (98%)</span>
+          </span>
+          <button type="button" onclick="triggerAlarmSound()" class="px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] text-xs font-semibold text-[#334155]">
+            &#128266; Test Alarm
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 1: WEBCAM AI PROCTORING -->
+      <section id="mod-proctor" class="module-panel grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-bold text-[#0F172A]">Live Webcam Focus Guard</h2>
+              <p class="text-xs text-[#64748B]">Detects desk absence, blocked lens, and tab switching with audible alarm</p>
+            </div>
+            <button type="button" id="btn-proctor-toggle" onclick="toggleProctoring()" class="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold">
+              Arm AI Proctor
+            </button>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-[#0F172A] aspect-video flex items-center justify-center border border-[#1E293B]">
+            <video id="proctor-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+            <canvas id="proctor-canvas" width="80" height="60" class="hidden"></canvas>
+
+            <div id="proctor-standby" class="text-center p-6">
+              <p class="text-sm font-semibold text-white">Camera Proctoring Standby</p>
+              <p class="text-xs text-[#94A3B8] mt-1 max-w-sm">Click "Arm AI Proctor" to start real-time focus monitoring. Video stays 100% local in your browser.</p>
+            </div>
+
+            <div id="proctor-alert-overlay" class="hidden absolute inset-0 bg-[#991B1B]/90 flex flex-col items-center justify-center p-6 text-center text-white">
+              <div class="text-lg font-extrabold">DISTRACTION DETECTED!</div>
+              <p id="proctor-alert-reason" class="text-sm text-[#FECACA] mt-1">Focus deviation logged</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 mt-4">
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="text-xs text-[#64748B]">Focus Integrity</div>
+              <div id="stat-focus-score" class="text-xl font-extrabold text-[#0F172A] mt-0.5">98%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="text-xs text-[#64748B]">Alarms Triggered</div>
+              <div id="stat-alarm-count" class="text-xl font-extrabold text-[#0F172A] mt-0.5">0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div class="text-xs text-[#64748B]">Alarm Status</div>
+              <div id="stat-alarm-status" class="text-sm font-bold text-[#1D4ED8] mt-1.5">Armed Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-[#0F172A] mb-1">Proctoring Telemetry Log</h3>
+            <p class="text-xs text-[#64748B] mb-4">Real-time audit trail of focus events and alarms</p>
+            <div id="proctor-logs" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-[#E2E8F0] flex gap-2">
+            <button type="button" onclick="flagDistraction('Manual distraction simulation triggered')" class="flex-1 py-2 px-3 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] text-xs font-bold transition">
+              Simulate Distraction
+            </button>
+            <button type="button" onclick="resetProctorAlert()" class="flex-1 py-2 px-3 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#065F46] text-xs font-bold transition">
+              Acknowledge &amp; Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: POMODORO STUDY ROOMS -->
+      <section id="mod-pomodoro" class="module-panel hidden grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm text-center">
+          <div class="inline-flex p-1 rounded-xl bg-[#F1F5F9] mb-6">
+            <button type="button" onclick="switchPomoMode('focus')" id="pomo-btn-focus" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#0F172A] text-white">25m Deep Focus</button>
+            <button type="button" onclick="switchPomoMode('short')" id="pomo-btn-short" class="px-4 py-2 rounded-lg text-xs font-bold text-[#475569]">5m Short Break</button>
+            <button type="button" onclick="switchPomoMode('long')" id="pomo-btn-long" class="px-4 py-2 rounded-lg text-xs font-bold text-[#475569]">15m Long Break</button>
+          </div>
+
+          <div id="pomo-display" class="text-6xl sm:text-7xl font-extrabold font-mono text-[#0F172A] tracking-tight my-4">25:00</div>
+          <p class="text-xs text-[#64748B] mb-6">Complete a 25-minute focus block to earn +50 Study XP</p>
+
+          <div class="flex items-center justify-center gap-3">
+            <button type="button" id="pomo-toggle-btn" onclick="togglePomoTimer()" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-sm">
+              Start Focus Sprint
+            </button>
+            <button type="button" onclick="resetPomoTimer()" class="px-4 py-3 rounded-xl border border-[#CBD5E1] hover:bg-[#F1F5F9] text-xs font-bold text-[#334155]">
+              Reset
+            </button>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
+            <span>Sessions Completed: <strong id="pomo-sessions-count" class="text-[#0F172A]">22</strong></span>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold">
+              <input type="checkbox" checked class="rounded text-[#1D4ED8]" />
+              Silent Accountability Mode
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-[#0F172A]">Live Room Check-In</h3>
+              <span class="text-xs font-semibold text-[#059669] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">14 Studying Now</span>
+            </div>
+            <div id="room-chat-list" class="space-y-3 max-h-64 overflow-y-auto mb-4"></div>
+          </div>
+
+          <form onsubmit="sendRoomMessage(event)" class="flex gap-2">
+            <input type="text" id="room-chat-input" placeholder="Post your sprint goal..." class="flex-1 px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1D4ED8]" />
+            <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- MODULE 3: AI TUTOR -->
+      <section id="mod-tutor" class="module-panel hidden bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+        <div class="flex flex-wrap gap-2 mb-4 pb-4 border-b border-[#E2E8F0]">
+          <button type="button" onclick="sendTutorPrompt('Explain Dijkstra Algorithm with time complexity')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE]">
+            Explain Dijkstra Algorithm with time complexity
+          </button>
+          <button type="button" onclick="sendTutorPrompt('Give Laplace Transform exam formula sheet')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE]">
+            Give Laplace Transform exam formula sheet
+          </button>
+          <button type="button" onclick="sendTutorPrompt('Difference between Call by Value & Reference in C')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE]">
+            Difference between Call by Value &amp; Reference in C
+          </button>
+        </div>
+
+        <div id="tutor-messages" class="space-y-4 max-h-96 overflow-y-auto mb-4 pr-1"></div>
+
+        <form onsubmit="handleTutorForm(event)" class="flex gap-2 pt-3 border-t border-[#E2E8F0]">
+          <input type="text" id="tutor-input" placeholder="Ask any engineering, math, or programming question..." class="flex-1 px-4 py-2.5 text-sm border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#1D4ED8]" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold">Ask AI</button>
+        </form>
+      </section>
+
+      <!-- MODULE 4: STUDY MATCHING -->
+      <section id="mod-matching" class="module-panel hidden space-y-5">
+        <div class="relative max-w-md">
+          <input type="text" id="peer-search" oninput="renderPeers()" placeholder="Filter peers by subject, college, or name..." class="w-full px-4 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#1D4ED8]" />
+        </div>
+        <div id="peers-grid" class="grid md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- MODULE 5: STUDENT FEED -->
+      <section id="mod-feed" class="module-panel hidden grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4">
+          <form onsubmit="createPost(event)" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
+            <h3 class="font-bold text-[#0F172A] text-sm">Publish Study Note or Request</h3>
+            <select id="post-tag" class="w-full px-3 py-2 text-xs font-semibold border border-[#CBD5E1] rounded-lg bg-[#F8FAFC]">
+              <option>Study Notes</option>
+              <option>Hackathon Team</option>
+              <option>Doubt / Help</option>
+            </select>
+            <input type="text" id="post-title" required placeholder="Headline (e.g., Unit 2 C Pointers PDF)" class="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg" />
+            <textarea rows="3" id="post-body" required placeholder="Share summary, resource link, or team requirements..." class="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold">
+              + Publish Post (+25 XP)
+            </button>
+          </form>
+        </div>
+        <div id="feed-list" class="lg:col-span-8 space-y-4"></div>
+      </section>
+
+      <!-- MODULE 6: COMMUNITIES -->
+      <section id="mod-communities" class="module-panel hidden">
+        <div id="communities-grid" class="grid md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- MODULE 7: LEADERBOARD -->
+      <section id="mod-leaderboard" class="module-panel hidden bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-[#E2E8F0]">
+          <div>
+            <h3 class="font-bold text-[#0F172A]">Campus Focus &amp; Study XP Leaderboard</h3>
+            <p class="text-xs text-[#64748B]">Earn XP from proctored Pomodoro sprints, AI tutoring, and shared notes</p>
+          </div>
+          <div id="leaderboard-badge" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold"></div>
+        </div>
+        <div id="leaderboard-list" class="space-y-3"></div>
+      </section>
+
+      <!-- MODULE 8: OPPORTUNITIES -->
+      <section id="mod-opportunities" class="module-panel hidden space-y-5">
+        <div id="opp-filters" class="flex flex-wrap gap-2"></div>
+        <div id="opp-grid" class="grid md:grid-cols-2 gap-5"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_USER = {
+      name: 'Pratyush Jha',
+      email: 'pratyush.jha@aktu.ac.in',
+      college: 'AKTU • Engineering Cohort',
+      branch: 'B.Tech • Sem 3 (Chemistry & CS Group)',
+      subjects: ['Engineering Maths', 'Programming in C', 'Engineering Chemistry', 'Data Structures'],
+      points: 680,
+      streak: 9,
+      sessionsCompleted: 22
+    };
+
+    function safeLoadUser() {
+      try {
+        return JSON.parse(localStorage.getItem('studysphere_user') || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSaveUser(u) {
+      try {
+        if (u) localStorage.setItem('studysphere_user', JSON.stringify(u));
+        else localStorage.removeItem('studysphere_user');
+      } catch (e) {}
+    }
+
+    let currentUser = safeLoadUser();
+    let authMode = 'signup';
+    let activeModule = 'proctor';
+
+    let peers = [
+      { id: 'p1', name: 'Aarav Sharma', college: 'AKTU • CSE Sem 3', subjects: ['Data Structures', 'Engineering Maths', 'C Programming'], schedule: '8:00 PM – 11:00 PM', match: 96, connected: true },
+      { id: 'p2', name: 'Ananya Verma', college: 'NSUT • IT Sem 3', subjects: ['Engineering Maths', 'Discrete Structures', 'Algorithms'], schedule: '6:30 PM – 9:30 PM', match: 92, connected: false },
+      { id: 'p3', name: 'Rohan Gupta', college: 'DTU • ECE Sem 3', subjects: ['Digital Electronics', 'Engineering Chemistry', 'Python'], schedule: '9:00 PM – 12:00 AM', match: 89, connected: false },
+      { id: 'p4', name: 'Sneha Nair', college: 'IIIT-D • CSAM Sem 5', subjects: ['Operating Systems', 'DBMS', 'Data Structures'], schedule: '4:00 PM – 7:00 PM', match: 85, connected: false },
+    ];
+
+    let posts = [
+      {
+        id: 'post1', author: 'Aarav Sharma', role: 'CSE • 2nd Year', tag: 'Study Notes',
+        title: 'Complete Unit 1–3 Engineering Mathematics-II Handwritten Formula Sheet',
+        body: 'Compiled all Laplace transform properties, differential equation shortcuts, and previous year AKTU 10-mark questions into a single clean checklist.',
+        resource: 'Engg_Maths_Unit1_3_Cheatsheet.pdf', likes: 34, liked: false, time: '2h ago',
+        comments: [{ author: 'Ananya Verma', text: 'The Laplace inverse table on page 4 saved my mid-sem revision!' }]
+      },
+      {
+        id: 'post2', author: 'Rohan Gupta', role: 'ECE • 2nd Year', tag: 'Hackathon Team',
+        title: 'Looking for 1 Frontend + 1 AI/ML Teammate for Smart India Hackathon',
+        body: 'Building an edge-AI student focus & accessibility assistant. Need someone comfortable with React and basic Python APIs.',
+        resource: 'SIH_Problem_Statement_Deck.pdf', likes: 21, liked: false, time: '5h ago',
+        comments: []
+      }
+    ];
+
+    let communities = [
+      { id: 'c1', name: 'DSA & Competitive Coding', members: 418, activeNow: 47, desc: 'Daily LeetCode sprints, graph theory walkthroughs, and mock technical interviews.', joined: true },
+      { id: 'c2', name: 'Engineering Mathematics Hub', members: 312, activeNow: 29, desc: 'Calculus, Linear Algebra, Differential Equations, and university exam solution banks.', joined: true },
+      { id: 'c3', name: 'Hackathon Builders Club', members: 265, activeNow: 34, desc: 'Find teammates, review pitch decks, and ship full-stack prototypes in 36 hours.', joined: false },
+      { id: 'c4', name: 'Mid-Sem & GATE Exam Prep', members: 540, activeNow: 63, desc: 'Structured PYQ analysis, formula marathons, and accountability check-ins.', joined: false },
+    ];
+
+    const opportunities = [
+      { title: 'Smart India Hackathon (SIH) 2026', type: 'Hackathon', org: 'Ministry of Education Innovation Cell', deadline: 'Closes in 6 days', reward: '₹1,00,000 Prize Pool', tag: 'Team of 6' },
+      { title: 'Google STEP & SWE Summer Internship', type: 'Internship', org: 'Google India', deadline: 'Closes in 12 days', reward: 'Paid Stipend + Mentorship', tag: '2nd / 3rd Year' },
+      { title: 'IIT Delhi Tryst National Coding Sprint', type: 'Competition', org: 'IIT Delhi', deadline: 'Closes in 4 days', reward: '₹50,000 + Certificates', tag: 'Individual / Duo' },
+      { title: 'Microsoft Learn Student Ambassador Cohort', type: 'Fellowship', org: 'Microsoft', deadline: 'Rolling Review', reward: 'Azure Credits + Swag', tag: 'All Branches' },
+    ];
+    let oppFilter = 'All';
+
+    let roomMessages = [
+      { sender: 'Aarav Sharma', text: 'Starting 25m sprint on Binary Trees. Goals locked!' },
+      { sender: 'Ananya Verma', text: 'Solving 5 Laplace transform problems this block.' },
+    ];
+
+    let tutorMessages = [
+      { role: 'ai', text: 'Welcome to StudySphere AI Tutor. Ask me to break down any engineering concept, debug code step-by-step, or generate quick exam practice questions.' }
+    ];
+
+    function switchView(viewName) {
+      ['home', 'auth', 'app'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden-view', v !== viewName);
+      });
+      if (viewName === 'app') initWorkspace();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openAuth(mode) {
+      setAuthMode(mode);
+      switchView('auth');
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isSignup = mode === 'signup';
+      document.getElementById('signup-fields').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-heading').textContent = isSignup ? 'Create Student Account' : 'Welcome Back to StudySphere';
+      document.getElementById('auth-sub').textContent = isSignup ? 'Join your campus focus & study network' : 'Sign in to resume your focus streak';
+      document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account & Enter Workspace' : 'Sign In to Workspace';
+
+      document.getElementById('tab-signup').className = isSignup
+        ? 'py-2 text-xs font-bold rounded-md transition bg-white text-[#0F172A] shadow-sm'
+        : 'py-2 text-xs font-bold rounded-md transition text-[#64748B]';
+      document.getElementById('tab-signin').className = !isSignup
+        ? 'py-2 text-xs font-bold rounded-md transition bg-white text-[#0F172A] shadow-sm'
+        : 'py-2 text-xs font-bold rounded-md transition text-[#64748B]';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      if (authMode === 'signup') {
+        const name = document.getElementById('auth-name').value.trim() || 'Pratyush Jha';
+        const college = document.getElementById('auth-college').value.trim() || 'AKTU Engineering College';
+        const branch = document.getElementById('auth-branch').value.trim() || 'B.Tech CSE • Sem 3';
+        const subjects = document.getElementById('auth-subjects').value.split(',').map(s => s.trim()).filter(Boolean);
+        currentUser = { name, email, college, branch, subjects: subjects.length ? subjects : ['Data Structures'], points: 250, streak: 1, sessionsCompleted: 1 };
+      } else {
+        currentUser = { ...DEFAULT_USER, email, name: email.split('@')[0] || 'Pratyush Jha' };
+      }
+      safeSaveUser(currentUser);
+      switchView('app');
+    }
+
+    function enterDemoMode() {
+      currentUser = { ...DEFAULT_USER };
+      safeSaveUser(currentUser);
+      switchView('app');
+    }
+
+    function handleLogout() {
+      stopProctoring();
+      safeSaveUser(null);
+      currentUser = null;
+      switchView('home');
+    }
+
+    function awardPoints(pts) {
+      if (!currentUser) return;
+      currentUser.points += pts;
+      safeSaveUser(currentUser);
+      document.getElementById('sidebar-xp').textContent = currentUser.points;
+      renderLeaderboard();
+    }
+
+    const NAV_ITEMS = [
+      { id: 'proctor', label: 'AI Webcam Proctor' },
+      { id: 'pomodoro', label: 'Pomodoro Rooms' },
+      { id: 'tutor', label: 'AI Tutor' },
+      { id: 'matching', label: 'Study Matching' },
+      { id: 'feed', label: 'Student Feed' },
+      { id: 'communities', label: 'Communities' },
+      { id: 'leaderboard', label: 'Study Points & Rank' },
+      { id: 'opportunities', label: 'Opportunities' },
+    ];
+
+    function initWorkspace() {
+      if (!currentUser) currentUser = { ...DEFAULT_USER };
+      document.getElementById('sidebar-name').textContent = currentUser.name;
+      document.getElementById('sidebar-college').textContent = currentUser.college;
+      document.getElementById('sidebar-xp').textContent = currentUser.points;
+      document.getElementById('sidebar-streak').textContent = currentUser.streak;
+      document.getElementById('pomo-sessions-count').textContent = currentUser.sessionsCompleted;
+      document.getElementById('workspace-subtitle').textContent = `${currentUser.branch} • Active Subjects: ${currentUser.subjects.join(', ')}`;
+
+      renderSidebar();
+      selectModule(activeModule);
+      renderProctorLogs();
+      renderRoomChat();
+      renderTutorMessages();
+      renderPeers();
+      renderFeed();
+      renderCommunities();
+      renderLeaderboard();
+      renderOpportunities();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_ITEMS.map(item => `
+        <button type="button" onclick="selectModule('${item.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
+          activeModule === item.id ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#CBD5E1] hover:bg-[#1E293B] hover:text-white'
+        }">
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectModule(id) {
+      activeModule = id;
+      document.querySelectorAll('.module-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('mod-' + id).classList.remove('hidden');
+      const found = NAV_ITEMS.find(n => n.id === id);
+      if (found) document.getElementById('workspace-title').textContent = found.label;
+      renderSidebar();
+    }
+
+    let proctorActive = false;
+    let proctorStream = null;
+    let proctorInterval = null;
+    let prevFrame = null;
+    let stillFrames = 0;
+    let focusScore = 98;
+    let alarmCount = 0;
+    let proctorLogs = ['System ready. Enable camera guard to monitor desk presence, lens obstruction, and tab focus.'];
+
+    function triggerAlarmSound() {
+      try {
+        document.getElementById('stat-alarm-status').textContent = 'SOUNDING...';
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [0, 0.22, 0.44].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(idx % 2 === 0 ? 880 : 660, now + offset);
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.19);
+        });
+        setTimeout(() => {
+          document.getElementById('stat-alarm-status').textContent = 'Armed Ready';
+        }, 750);
+      } catch (e) {}
+    }
+
+    function addProctorLog(msg) {
+      const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      proctorLogs.unshift(`[${stamp}] ${msg}`);
+      if (proctorLogs.length > 12) proctorLogs.pop();
+      renderProctorLogs();
+    }
+
+    function renderProctorLogs() {
+      document.getElementById('proctor-logs').innerHTML = proctorLogs.map(log => `
+        <div class="p-2.5 rounded-lg text-xs font-mono border ${log.includes('ALERT') ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]'}">
+          ${log}
+        </div>
+      `).join('');
+    }
+
+    function flagDistraction(reason) {
+      alarmCount++;
+      focusScore = Math.max(45, focusScore - 4);
+      document.getElementById('stat-alarm-count').textContent = alarmCount;
+      document.getElementById('stat-focus-score').textContent = focusScore + '%';
+      document.getElementById('proctor-alert-reason').textContent = reason;
+      document.getElementById('proctor-alert-overlay').classList.remove('hidden');
+
+      const pill = document.getElementById('proctor-pill');
+      pill.classList.remove('hidden');
+      pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]';
+      document.getElementById('proctor-pill-text').textContent = 'DISTRACTION ALERT';
+
+      addProctorLog(`ALERT: ${reason} — Audible alarm triggered.`);
+      triggerAlarmSound();
+    }
+
+    function resetProctorAlert() {
+      document.getElementById('proctor-alert-overlay').classList.add('hidden');
+      if (proctorActive) {
+        const pill = document.getElementById('proctor-pill');
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]';
+        document.getElementById('proctor-pill-text').textContent = `PROCTOR FOCUSED (${focusScore}%)`;
+      }
+    }
+
+    async function toggleProctoring() {
+      if (proctorActive) stopProctoring();
+      else await startProctoring();
+    }
+
+    async function startProctoring() {
+      const video = document.getElementById('proctor-video');
+      try {
+        proctorStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 }, audio: false });
+        video.srcObject = proctorStream;
+        video.classList.remove('hidden');
+        document.getElementById('proctor-standby').classList.add('hidden');
+        addProctorLog('Webcam AI Proctoring armed. Monitoring desk presence and tab visibility.');
+      } catch (err) {
+        addProctorLog('Camera permission blocked/unavailable. Tab-switch proctoring active.');
+      }
+
+      proctorActive = true;
+      stillFrames = 0;
+      const btn = document.getElementById('btn-proctor-toggle');
+      btn.textContent = 'Disarm Camera';
+      btn.className = 'px-4 py-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold';
+
+      document.getElementById('proctor-pill').classList.remove('hidden');
+      resetProctorAlert();
+
+      document.addEventListener('visibilitychange', handleTabVisibility);
+      proctorInterval = setInterval(analyzeVideoFrame, 2000);
+    }
+
+    function stopProctoring() {
+      if (proctorStream) {
+        proctorStream.getTracks().forEach(t => t.stop());
+        proctorStream = null;
+      }
+      clearInterval(proctorInterval);
+      document.removeEventListener('visibilitychange', handleTabVisibility);
+      proctorActive = false;
+
+      const video = document.getElementById('proctor-video');
+      video.classList.add('hidden');
+      document.getElementById('proctor-standby').classList.remove('hidden');
+      document.getElementById('proctor-alert-overlay').classList.add('hidden');
+      document.getElementById('proctor-pill').classList.add('hidden');
+
+      const btn = document.getElementById('btn-proctor-toggle');
+      btn.textContent = 'Arm AI Proctor';
+      btn.className = 'px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold';
+      addProctorLog('Webcam AI Proctoring disarmed.');
+    }
+
+    function handleTabVisibility() {
+      if (!proctorActive) return;
+      if (document.hidden) {
+        flagDistraction('Browser tab switched away from study session');
+      } else {
+        resetProctorAlert();
+        addProctorLog('Focus restored: User returned to StudySphere tab.');
+      }
+    }
+
+    function analyzeVideoFrame() {
+      const video = document.getElementById('proctor-video');
+      const canvas = document.getElementById('proctor-canvas');
+      if (!video || !canvas || video.readyState < 2) return;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, 80, 60);
+      const frame = ctx.getImageData(0, 0, 80, 60).data;
+
+      let totalBrightness = 0;
+      let diffPixels = 0;
+      for (let i = 0; i < frame.length; i += 4) {
+        const lum = (frame[i] + frame[i + 1] + frame[i + 2]) / 3;
+        totalBrightness += lum;
+        if (prevFrame) {
+          const prevLum = (prevFrame[i] + prevFrame[i + 1] + prevFrame[i + 2]) / 3;
+          if (Math.abs(lum - prevLum) > 18) diffPixels++;
+        }
+      }
+      prevFrame = new Uint8ClampedArray(frame);
+      const avgBrightness = totalBrightness / (frame.length / 4);
+
+      if (avgBrightness < 14) {
+        flagDistraction('Camera lens obstructed or room completely dark');
+        return;
+      }
+      if (diffPixels < 6) {
+        stillFrames++;
+        if (stillFrames >= 5) {
+          flagDistraction('No desk presence / motion detected for 10 seconds');
+          stillFrames = 0;
+        }
+      } else {
+        stillFrames = 0;
+      }
+    }
+
+    let pomoMode = 'focus';
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+
+    function updatePomoDisplay() {
+      const m = Math.floor(pomoSeconds / 60).toString().padStart(2, '0');
+      const s = (pomoSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('pomo-display').textContent = `${m}:${s}`;
+    }
+
+    function switchPomoMode(mode) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoMode = mode;
+      pomoSeconds = mode === 'focus' ? 25 * 60 : mode === 'short' ? 5 * 60 : 15 * 60;
+      document.getElementById('pomo-toggle-btn').textContent = 'Start Focus Sprint';
+      ['focus', 'short', 'long'].forEach(m => {
+        document.getElementById('pomo-btn-' + m).className = m === mode
+          ? 'px-4 py-2 rounded-lg text-xs font-bold bg-[#0F172A] text-white'
+          : 'px-4 py-2 rounded-lg text-xs font-bold text-[#475569]';
+      });
+      updatePomoDisplay();
+    }
+
+    function togglePomoTimer() {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        document.getElementById('pomo-toggle-btn').textContent = 'Resume Sprint';
+      } else {
+        document.getElementById('pomo-toggle-btn').textContent = 'Pause Sprint';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds <= 1) {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            triggerAlarmSound();
+            if (pomoMode === 'focus') {
+              awardPoints(50);
+              currentUser.sessionsCompleted++;
+              document.getElementById('pomo-sessions-count').textContent = currentUser.sessionsCompleted;
+            }
+            pomoSeconds = 0;
+          } else {
+            pomoSeconds--;
+          }
+          updatePomoDisplay();
+        }, 1000);
+      }
+    }
+
+    function resetPomoTimer() {
+      switchPomoMode(pomoMode);
+    }
+
+    function renderRoomChat() {
+      document.getElementById('room-chat-list').innerHTML = roomMessages.map(m => `
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+          <div class="text-xs font-bold text-[#1D4ED8]">${m.sender}</div>
+          <div class="text-xs text-[#334155] mt-1">${m.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function sendRoomMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('room-chat-input');
+      if (!input.value.trim()) return;
+      roomMessages.push({ sender: currentUser.name, text: input.value.trim() });
+      input.value = '';
+      renderRoomChat();
+    }
+
+    function renderTutorMessages() {
+      document.getElementById('tutor-messages').innerHTML = tutorMessages.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-2xl rounded-2xl px-4 py-3 text-sm whitespace-pre-line leading-relaxed ${
+            m.role === 'user' ? 'bg-[#1D4ED8] text-white' : 'bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0]'
+          }">${m.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function handleTutorForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('tutor-input');
+      sendTutorPrompt(input.value);
+      input.value = '';
+    }
+
+    function sendTutorPrompt(text) {
+      const q = (text || '').trim();
+      if (!q) return;
+      tutorMessages.push({ role: 'user', text: q });
+      renderTutorMessages();
+
+      const lower = q.toLowerCase();
+      let reply = '';
+      if (lower.includes('dijkstra') || lower.includes('graph')) {
+        reply = "Dijkstra's Shortest Path Algorithm — Core Breakdown\n\n1. Goal: Finds shortest path from a source vertex to all vertices in a non-negative weighted graph.\n2. Complexity: O((V + E) log V) using a Min-Heap Priority Queue.\n3. Key Step: Relax edges if dist[u] + w(u,v) < dist[v]. Fails on negative weight cycles.";
+      } else if (lower.includes('laplace') || lower.includes('math')) {
+        reply = "Laplace Transform Quick Exam Sheet\n\n• L{1} = 1/s (s > 0)\n• L{t^n} = n! / s^(n+1)\n• L{e^(at)} = 1 / (s - a)\n• L{sin(at)} = a / (s^2 + a^2)\n• First Shifting Theorem: L{e^(at)f(t)} = F(s - a)";
+      } else if (lower.includes('call by value')) {
+        reply = "Call by Value vs. Call by Reference in C\n\n• Call by Value: Passes a copy of the variable; changes inside function do not affect original variable.\n• Call by Reference: Passes memory address using pointers (*ptr); modifications directly update the caller's variable.";
+      } else {
+        reply = `Structured Study Guide: ${q}\n\n1. Core Concept: Define primary variables, theorems, and boundary conditions.\n2. Exam Strategy: Write the governing formula first, show intermediate substitution steps, and highlight final units.\n3. Practice Check: Test yourself with a 10-minute timed problem (+15 Study XP earned).`;
+      }
+
+      setTimeout(() => {
+        tutorMessages.push({ role: 'ai', text: reply });
+        renderTutorMessages();
+        awardPoints(15);
+      }, 300);
+    }
+
+    function renderPeers() {
+      const q = (document.getElementById('peer-search')?.value || '').toLowerCase();
+      const filtered = peers.filter(p => p.name.toLowerCase().includes(q) || p.subjects.some(s => s.toLowerCase().includes(q)));
+      document.getElementById('peers-grid').innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-bold text-[#0F172A] text-base">${p.name}</h3>
+                <p class="text-xs text-[#64748B]">${p.college}</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">${p.match}% Match</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${p.subjects.map(s => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#F1F5F9] text-[#334155] font-medium">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
+            <span class="text-xs text-[#64748B]">Window: <strong class="text-[#0F172A]">${p.schedule}</strong></span>
+            <button type="button" onclick="connectPeer('${p.id}')" class="px-4 py-2 rounded-lg text-xs font-semibold transition ${p.connected ? 'bg-[#F1F5F9] text-[#0F172A]' : 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white'}">
+              ${p.connected ? 'Connected &#10003;' : 'Connect Study Partner'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function connectPeer(id) {
+      const peer = peers.find(p => p.id === id);
+      if (peer && !peer.connected) {
+        peer.connected = true;
+        awardPoints(20);
+        renderPeers();
+      }
+    }
+
+    function renderFeed() {
+      document.getElementById('feed-list').innerHTML = posts.map(p => `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span class="font-bold text-sm text-[#0F172A]">${p.author}</span>
+              <span class="text-xs text-[#64748B] ml-2">${p.role} &bull; ${p.time}</span>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8]">${p.tag}</span>
+          </div>
+          <h4 class="font-bold text-base text-[#0F172A]">${p.title}</h4>
+          <p class="text-sm text-[#475569] mt-1.5 leading-relaxed">${p.body}</p>
+          <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155]">
+            &#128196; ${p.resource}
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center gap-4">
+            <button type="button" onclick="toggleLike('${p.id}')" class="text-xs font-semibold ${p.liked ? 'text-[#1D4ED8]' : 'text-[#64748B]'}">
+              &#128077; ${p.likes} Helpful
+            </button>
+            <span class="text-xs text-[#64748B]">${p.comments.length} Replies</span>
+          </div>
+          ${p.comments.length ? `<div class="mt-3 space-y-2 pl-3 border-l-2 border-[#E2E8F0]">${p.comments.map(c => `<div class="text-xs text-[#334155]"><strong class="text-[#0F172A]">${c.author}:</strong> ${c.text}</div>`).join('')}</div>` : ''}
+          <div class="mt-3 flex gap-2">
+            <input type="text" id="reply-${p.id}" placeholder="Write a helpful reply..." class="flex-1 px-3 py-1.5 text-xs border border-[#CBD5E1] rounded-lg" />
+            <button type="button" onclick="addReply('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">Reply</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function createPost(e) {
+      e.preventDefault();
+      const title = document.getElementById('post-title').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+      const tag = document.getElementById('post-tag').value;
+      if (!title || !body) return;
+      posts.unshift({
+        id: 'post-' + Date.now(), author: currentUser.name, role: currentUser.branch, tag,
+        title, body, resource: 'Shared_Study_Resource.pdf', likes: 1, liked: true, time: 'Just now', comments: []
+      });
+      document.getElementById('post-title').value = '';
+      document.getElementById('post-body').value = '';
+      awardPoints(25);
+      renderFeed();
+    }
+
+    function toggleLike(id) {
+      const post = posts.find(p => p.id === id);
+      if (post) {
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        renderFeed();
+      }
+    }
+
+    function addReply(id) {
+      const input = document.getElementById('reply-' + id);
+      if (!input || !input.value.trim()) return;
+      const post = posts.find(p => p.id === id);
+      if (post) {
+        post.comments.push({ author: currentUser.name, text: input.value.trim() });
+        awardPoints(10);
+        renderFeed();
+      }
+    }
+
+    function renderCommunities() {
+      document.getElementById('communities-grid').innerHTML = communities.map(c => `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-[#0F172A] text-base">${c.name}</h3>
+              <span class="text-xs font-semibold text-[#059669] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">${c.activeNow} Online</span>
+            </div>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
+            <span class="text-xs text-[#64748B] font-medium">${c.members} Enrolled Scholars</span>
+            <button type="button" onclick="toggleCommunity('${c.id}')" class="px-4 py-2 rounded-lg text-xs font-semibold transition ${c.joined ? 'bg-[#F1F5F9] text-[#0F172A]' : 'bg-[#1D4ED8] text-white'}">
+              ${c.joined ? 'Joined Hub &#10003;' : 'Join Community'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCommunity(id) {
+      const c = communities.find(item => item.id === id);
+      if (c) {
+        c.joined = !c.joined;
+        c.members += c.joined ? 1 : -1;
+        renderCommunities();
+      }
+    }
+
+    function renderLeaderboard() {
+      if (!currentUser) return;
+      document.getElementById('leaderboard-badge').textContent = `Your Balance: ${currentUser.points} XP • ${currentUser.streak}-Day Streak`;
+      const rows = [
+        { name: 'Ananya Verma', branch: 'IT • Sem 3', xp: 1240, streak: 16 },
+        { name: 'Aarav Sharma', branch: 'CSE • Sem 3', xp: 980, streak: 12 },
+        { name: currentUser.name, branch: currentUser.branch, xp: currentUser.points, streak: currentUser.streak, isUser: true },
+        { name: 'Sneha Nair', branch: 'CSAM • Sem 5', xp: 610, streak: 7 },
+        { name: 'Rohan Gupta', branch: 'ECE • Sem 3', xp: 540, streak: 5 },
+      ].sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('leaderboard-list').innerHTML = rows.map((r, idx) => `
+        <div class="flex items-center justify-between p-4 rounded-xl border ${r.isUser ? 'bg-[#EFF6FF] border-[#93C5FD]' : 'bg-[#F8FAFC] border-[#E2E8F0]'}">
+          <div class="flex items-center gap-4">
+            <span class="w-7 h-7 rounded-lg bg-[#0F172A] text-white text-xs font-bold flex items-center justify-center">#${idx + 1}</span>
+            <div>
+              <div class="text-sm font-bold text-[#0F172A]">${r.name} ${r.isUser ? '<span class="text-xs text-[#1D4ED8]">(You)</span>' : ''}</div>
+              <div class="text-xs text-[#64748B]">${r.branch}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-extrabold text-[#0F172A]">${r.xp} XP</div>
+            <div class="text-xs text-[#059669] font-semibold">${r.streak}d streak</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderOpportunities() {
+      const cats = ['All', 'Hackathon', 'Internship', 'Competition', 'Fellowship'];
+      document.getElementById('opp-filters').innerHTML = cats.map(c => `
+        <button type="button" onclick="setOppFilter('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${oppFilter === c ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#CBD5E1] text-[#475569]'}">
+          ${c}
+        </button>
+      `).join('');
+
+      const list = opportunities.filter(o => oppFilter === 'All' || o.type === oppFilter);
+      document.getElementById('opp-grid').innerHTML = list.map(o => `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8]">${o.type}</span>
+              <span class="text-xs font-semibold text-[#B45309]">${o.deadline}</span>
+            </div>
+            <h3 class="font-bold text-base text-[#0F172A]">${o.title}</h3>
+            <p class="text-xs text-[#64748B] mt-0.5">${o.org} &bull; ${o.tag}</p>
+            <div class="mt-3 text-xs font-semibold text-[#059669]">Reward: ${o.reward}</div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-end">
+            <button type="button" onclick="awardPoints(10); this.textContent='Tracked &#10003;';" class="px-4 py-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold">
+              Save &amp; Track Application
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setOppFilter(cat) {
+      oppFilter = cat;
+      renderOpportunities();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (currentUser) switchView('app');
+      else switchView('home');
+    });
+  </script>
+</body>
+</html>
